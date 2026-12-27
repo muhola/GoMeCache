@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"net"
 	"strings"
+
+	"github.com/muhola/GoMeCache/internal/cache"
 )
 
 func main() {
