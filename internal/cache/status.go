@@ -23,5 +23,5 @@ func (s Status) String() string {
 	case Deleted:
 		return "DELETED"
 	}
-	return "UNKNOWN"y
+	return "UNKNOWN"
 }
