@@ -10,7 +10,10 @@ import (
 )
 
 func main() {
-	cache := cache.NewCache(10)
+	store, err := cache.NewCache(10)
+	if err != nil {
+		panic(err)
+	}
 	ln, err := net.Listen("tcp", ":11211")
 	if err != nil {
 		panic(err)
@@ -23,11 +26,11 @@ func main() {
 			continue
 		}
 		fmt.Println("connected")
-		go handleConnection(connection, cache)
+		go handleConnection(connection, store)
 	}
 }
 
-func handleConnection(connection net.Conn, cache Cache) {
+func handleConnection(connection net.Conn, store *cache.Cache) {
 	defer connection.Close()
 
 	scanner := bufio.NewScanner(connection)
@@ -46,7 +49,7 @@ func handleConnection(connection net.Conn, cache Cache) {
 		switch cmd {
 		case "GET":
 			//Get Cache Here
-			connection.Write([]byte(fmt.Sprintf("Get Cache")))
+			connection.Write([]byte(fmt.Sprintf("Get Cache\n")))
 
 		case "SET":
 			if len(parts) != 3 {
@@ -59,5 +62,5 @@ func handleConnection(connection net.Conn, cache Cache) {
 			connection.Write([]byte("ERR Unknown command\n"))
 		}
 	}
-	defer fmt.Println("disconnected")
+	defer fmt.Println("disconnected\n")
 }
